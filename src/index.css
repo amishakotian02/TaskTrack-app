@@ -1,0 +1,430 @@
+
+/* ================================
+   TASKTRACK - GLOBAL
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f3ef;
+  color: #292a27;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+
+/* ================================
+   MAIN APP
+================================ */
+
+#root > div {
+  width: 90%;
+  max-width: 900px;
+  margin: 50px auto;
+}
+
+h1 {
+  margin-bottom: 5px;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #252622;
+}
+
+h1 + p {
+  margin-top: 0;
+  margin-bottom: 35px;
+  color: #777970;
+  font-size: 15px;
+}
+
+
+/* ================================
+   TASK FORM
+================================ */
+
+.task-form {
+  background: #ffffff;
+  padding: 24px;
+  border: 1px solid #e3e2dc;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(40, 40, 35, 0.05);
+}
+
+#inp {
+  display: flex;
+  gap: 12px;
+}
+
+#inp input[type="text"] {
+  flex: 1;
+  padding: 13px 15px;
+  border: 1px solid #d8d8d1;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  background: #fafaf8;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+#inp input[type="text"]:focus {
+  border-color: #7d8b72;
+  box-shadow: 0 0 0 3px rgba(125, 139, 114, 0.12);
+}
+
+#inp button {
+  padding: 0 22px;
+  border: none;
+  border-radius: 9px;
+  background: #59664f;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#inp button:hover {
+  background: #46533f;
+}
+
+#inp button:active {
+  transform: translateY(1px);
+}
+
+
+/* ================================
+   SELECTS + DEADLINE
+================================ */
+
+#btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+#btns select,
+#btns input[type="date"] {
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid #d8d8d1;
+  border-radius: 9px;
+  background: #fafaf8;
+  color: #4b4c47;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+#btns select:focus,
+#btns input[type="date"]:focus {
+  border-color: #7d8b72;
+}
+
+
+/* ================================
+   TASK LIST
+================================ */
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 18px 20px;
+  margin-bottom: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e3e2dc;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 12px rgba(40, 40, 35, 0.04);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(40, 40, 35, 0.07);
+}
+
+.task-list li > div:first-child {
+  flex: 1;
+}
+
+.task-list li span {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #292a27;
+}
+
+.task-list small {
+  margin-left: 9px;
+  color: #85877f;
+  font-size: 12px;
+}
+
+.task-list p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #777970;
+}
+
+
+/* ================================
+   TASK BUTTONS
+================================ */
+
+.task-list li > div:last-child {
+  display: flex;
+  gap: 8px;
+}
+
+.task-list button {
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.task-list button:first-child {
+  border: 1px solid #59664f;
+  background: #59664f;
+  color: white;
+}
+
+.task-list button:first-child:hover {
+  background: #46533f;
+}
+
+.task-list button:last-child {
+  border: 1px solid #d6d5cf;
+  background: #ffffff;
+  color: #666761;
+}
+
+.task-list button:last-child:hover {
+  border-color: #b9b8b0;
+  background: #f4f3ef;
+}
+
+
+/* ================================
+   PROGRESS TRACKER
+================================ */
+
+.progress-tracker {
+  margin: 25px 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e3e2dc;
+  border-radius: 12px;
+}
+
+.progress-tracker p {
+  margin: 0 0 12px;
+  color: #555650;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  background: #e8e7e1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: #718066;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+
+/* ================================
+   CALENDAR
+================================ */
+
+.calendar {
+  margin-top: 25px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e3e2dc;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(40, 40, 35, 0.05);
+}
+
+.calendar h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 650;
+  color: #292a27;
+}
+
+.calendar > input[type="date"] {
+  width: 230px;
+  padding: 11px 13px;
+  border: 1px solid #d8d8d1;
+  border-radius: 9px;
+  background: #fafaf8;
+  color: #4b4c47;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.calendar > input[type="date"]:focus {
+  border-color: #7d8b72;
+  box-shadow: 0 0 0 3px rgba(125, 139, 114, 0.12);
+}
+
+
+/* ================================
+   SELECTED DATE TASKS
+================================ */
+
+.date-tasks {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f7f7f3;
+  border: 1px solid #e5e5df;
+  border-radius: 10px;
+}
+
+.date-tasks h3 {
+  margin: 0 0 15px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #454640;
+}
+
+.date-tasks ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.date-tasks li {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border-left: 3px solid #718066;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.date-tasks li:last-child {
+  margin-bottom: 0;
+}
+
+.date-tasks li strong {
+  color: #33342f;
+}
+
+.date-tasks li span {
+  color: #85877f;
+  font-size: 12px;
+}
+
+.date-tasks > p {
+  margin: 0;
+  color: #777970;
+  font-size: 14px;
+}
+
+
+/* ================================
+   CLEAR ALL
+================================ */
+
+.clear-btn {
+  display: block;
+  margin: 20px auto 0;
+
+  padding: 10px 18px;
+
+  border: 1px solid #cfcfc8;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #6b6c66;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: #292a27;
+  border-color: #292a27;
+  color: white;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 650px) {
+
+  #root > div {
+    width: 92%;
+    margin: 30px auto;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  #inp {
+    flex-direction: column;
+  }
+
+  #inp button {
+    height: 42px;
+  }
+
+  #btns {
+    flex-direction: column;
+  }
+
+  .task-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-list li > div:last-child {
+    width: 100%;
+  }
+
+  .task-list button {
+    flex: 1;
+  }
+
+  .calendar > input[type="date"] {
+    width: 100%;
+  }
+}
